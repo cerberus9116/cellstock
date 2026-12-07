@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Samuka Cell</string>
+    <string name="tagline">Controle inteligente de peças para assistência técnica</string>
+    <string name="sign_in_google">Entrar com Google</string>
+    <string name="sign_out">Sair da conta</string>
+    <string name="tab_stock">Estoque</string>
+    <string name="tab_movements">Movimentações</string>
+    <string name="tab_summary">Resumo</string>
+    <string name="new_part">Nova Peça</string>
+    <string name="search_parts_hint">Buscar peça, modelo ou SKU...</string>
+    <string name="empty_stock_title">Nenhuma peça cadastrada</string>
+    <string name="empty_stock_subtitle">Adicione telas, baterias, conectores e componentes para acompanhar quantidades e alertas de reposição.</string>
+    <string name="empty_movements_title">Sem movimentações registradas</string>
+    <string name="empty_movements_subtitle">Entradas, saídas em ordens de serviço e ajustes aparecerão aqui automaticamente.</string>
+</resources>

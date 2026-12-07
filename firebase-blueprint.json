@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "CellPart": {
+      "title": "CellPart",
+      "description": "Spare part item in a cell phone repair inventory",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Part display name"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["DISPLAY", "BATTERY", "CHARGING_PORT", "CAMERA", "HOUSING", "FLEX_BOARD", "OTHER"],
+          "description": "Part category identifier"
+        },
+        "brand": {
+          "type": "string",
+          "description": "Device brand (Apple, Samsung, Xiaomi, etc.)"
+        },
+        "compatibleModel": {
+          "type": "string",
+          "description": "Compatible phone model(s)"
+        },
+        "sku": {
+          "type": "string",
+          "description": "Internal SKU or supplier code"
+        },
+        "quality": {
+          "type": "string",
+          "description": "Part grade (Original, OLED, Incell, etc.)"
+        },
+        "location": {
+          "type": "string",
+          "description": "Storage drawer or shelf location"
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Current stock quantity"
+        },
+        "minStock": {
+          "type": "integer",
+          "description": "Minimum stock threshold for low-stock alerts"
+        },
+        "costPrice": {
+          "type": "number",
+          "description": "Unit purchase cost in BRL"
+        },
+        "salePrice": {
+          "type": "number",
+          "description": "Unit sale or repair price in BRL"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional technician notes"
+        },
+        "photoBase64": {
+          "type": "string",
+          "description": "Compressed JPEG thumbnail of the spare part encoded in Base64"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "category",
+        "brand",
+        "compatibleModel",
+        "sku",
+        "quality",
+        "location",
+        "quantity",
+        "minStock",
+        "costPrice",
+        "salePrice",
+        "notes",
+        "photoBase64",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Immutable audit entry for stock additions, removals, or adjustments",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID"
+        },
+        "partId": {
+          "type": "string",
+          "description": "Referenced CellPart document ID"
+        },
+        "partName": {
+          "type": "string",
+          "description": "Snapshot of the part name at movement time"
+        },
+        "partSku": {
+          "type": "string",
+          "description": "Snapshot of the part SKU at movement time"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["IN", "OUT", "ADJUSTMENT"],
+          "description": "Movement type"
+        },
+        "quantityDelta": {
+          "type": "integer",
+          "description": "Signed quantity change"
+        },
+        "previousQuantity": {
+          "type": "integer",
+          "description": "Quantity before movement"
+        },
+        "newQuantity": {
+          "type": "integer",
+          "description": "Quantity after movement"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Service order reference or movement note"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of movement (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "partId",
+        "partName",
+        "partSku",
+        "type",
+        "quantityDelta",
+        "previousQuantity",
+        "newQuantity",
+        "reason",
+        "createdAt"
+      ]
+    },
+    "CustomBrand": {
+      "title": "CustomBrand",
+      "description": "User-added cell phone brand for quick selection and filtering",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Brand display name"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["userId", "name", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/parts/{partId}": {
+      "schema": {
+        "$ref": "#/entities/CellPart"
+      },
+      "description": "Cell phone spare parts owned by a user"
+    },
+    "/users/{userId}/movements/{movementId}": {
+      "schema": {
+        "$ref": "#/entities/StockMovement"
+      },
+      "description": "Stock movement history owned by a user"
+    },
+    "/users/{userId}/brands/{brandId}": {
+      "schema": {
+        "$ref": "#/entities/CustomBrand"
+      },
+      "description": "Custom cell phone brands added by a user"
+    }
+  }
+}

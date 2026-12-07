@@ -1,0 +1,6 @@
+{
+  "name": "Samuka Cell",
+  "description": "Aplicativo Android para controle de estoque de peças de celulares com sincronização em nuvem.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
