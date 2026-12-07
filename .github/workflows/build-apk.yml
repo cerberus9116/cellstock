@@ -18,6 +18,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses and install SDK 36.1
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-36.1" "build-tools;36.0.0" || true
 
       - name: Decode debug keystore for Firebase Sign-In
         run: |
